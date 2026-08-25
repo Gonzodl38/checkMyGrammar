@@ -1,0 +1,10 @@
+{
+  "name": "checkMyGrammar",
+  "short_name": "checkMyGrammar",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#22a447"
+}

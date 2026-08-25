@@ -1,0 +1,119 @@
+:root {
+    --green: #22a447;
+    --red: #e53935;
+    --black: #111111;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    background: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding:
+        max(24px, env(safe-area-inset-top))
+        20px
+        max(24px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.close-button {
+    position: absolute;
+    top: max(16px, env(safe-area-inset-top));
+    right: 18px;
+    min-width: 64px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 0;
+    background: transparent;
+    color: #555555;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.close-button:active {
+    color: #111111;
+}
+
+.speak-button {
+    width: min(82vw, 360px);
+    height: 74px;
+    margin-top: clamp(72px, 12vh, 120px);
+    border: 0;
+    border-radius: 18px;
+    background: var(--green);
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .15s ease, transform .08s ease;
+}
+
+.speak-button:active {
+    transform: scale(.98);
+}
+
+.speak-button.hearing,
+.speak-button.processing {
+    background: var(--red);
+}
+
+.sentences {
+    width: min(92vw, 760px);
+    margin-top: 34px;
+    text-align: center;
+}
+
+.sentence {
+    margin: 0;
+    padding: 0;
+    font-size: clamp(20px, 5vw, 30px);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.original {
+    color: var(--black);
+}
+
+.corrected {
+    margin-top: 18px;
+    color: var(--green);
+}
+
+@media (max-width: 480px) {
+    .speak-button {
+        height: 68px;
+        font-size: 28px;
+        border-radius: 16px;
+    }
+
+    .sentences {
+        margin-top: 28px;
+    }
+}

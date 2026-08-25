@@ -1,0 +1,10 @@
+<Files "config.php">
+    Require all denied
+</Files>
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Permissions-Policy "microphone=(self)"
+</IfModule>
